@@ -43,11 +43,13 @@ vet2 = Vet.create!(
   phone: "908154761",
   specialization: "Surgery"
 )
-#Fecha = Año-mes-dia
+
+# Fecha = Año-mes-dia
+# species must be lowercase: dog, cat, rabbit, bird, reptile, other
 
 pet1 = owner1.pets.create!(
   name: "Max",
-  species: "Dog",
+  species: "dog",
   breed: "Labrador",
   date_of_birth: "2019-03-15",
   weight: 28.5
@@ -55,7 +57,7 @@ pet1 = owner1.pets.create!(
 
 pet2 = owner1.pets.create!(
   name: "Luna",
-  species: "Cat",
+  species: "cat",
   breed: "Siamese",
   date_of_birth: "2021-07-20",
   weight: 4.2
@@ -63,7 +65,7 @@ pet2 = owner1.pets.create!(
 
 pet3 = owner2.pets.create!(
   name: "Coco",
-  species: "Rabbit",
+  species: "rabbit",
   breed: "Holland Lop",
   date_of_birth: "2022-01-10",
   weight: 1.8
@@ -71,28 +73,28 @@ pet3 = owner2.pets.create!(
 
 pet4 = owner2.pets.create!(
   name: "Lupe",
-  species: "Dog",
-  breed: "Borde Collie",
+  species: "dog",
+  breed: "Border Collie",
   date_of_birth: "2016-02-16",
   weight: 25.0
 )
 
 pet5 = owner3.pets.create!(
   name: "Mia",
-  species: "Cat",
+  species: "cat",
   breed: "Persian",
   date_of_birth: "2021-11-30",
   weight: 3.9
 )
 
-# Status: 0 = scheduled, 1 = in progress, 2 = completed, 3 = cancelled
+# Status using symbolic names: :scheduled, :in_progress, :completed, :cancelled
 
 appointment1 = Appointment.create!(
   pet: pet1,
   vet: vet1,
   date: DateTime.now + 3,
   reason: "Annual checkup",
-  status: 0
+  status: :scheduled
 )
 
 appointment2 = Appointment.create!(
@@ -100,7 +102,7 @@ appointment2 = Appointment.create!(
   vet: vet1,
   date: DateTime.now - 1,
   reason: "Vaccination",
-  status: 2
+  status: :completed
 )
 
 appointment3 = Appointment.create!(
@@ -108,7 +110,7 @@ appointment3 = Appointment.create!(
   vet: vet2,
   date: DateTime.now,
   reason: "Dental cleaning",
-  status: 1
+  status: :in_progress
 )
 
 appointment4 = Appointment.create!(
@@ -116,7 +118,7 @@ appointment4 = Appointment.create!(
   vet: vet2,
   date: DateTime.now - 7,
   reason: "Leg injury",
-  status: 2
+  status: :completed
 )
 
 appointment5 = Appointment.create!(
@@ -124,7 +126,7 @@ appointment5 = Appointment.create!(
   vet: vet1,
   date: DateTime.now + 7,
   reason: "Skin irritation",
-  status: 3
+  status: :cancelled
 )
 
 Treatment.create!(

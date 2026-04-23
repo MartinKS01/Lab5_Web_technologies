@@ -2,7 +2,7 @@
   <%= link_to "← Back to Appointments", appointments_path, class: "btn btn-outline-secondary btn-sm" %>
 </div>
 
-<% status_colors = { 0 => "primary", 1 => "warning", 2 => "success", 3 => "danger" } %>
+<% status_colors = { "scheduled" => "primary", "in_progress" => "warning", "completed" => "success", "cancelled" => "danger" } %>
 
 <div class="card shadow-sm mb-4">
   <div class="card-header bg-success text-white">
@@ -15,7 +15,7 @@
     <li class="list-group-item">
       <strong>Status:</strong>
       <span class="badge bg-<%= status_colors[@appointment.status] %>">
-        <%= AppointmentsController::STATUSES[@appointment.status] %>
+        <%= @appointment.status.humanize %>
       </span>
     </li>
   </ul>
