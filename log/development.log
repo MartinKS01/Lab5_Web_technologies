@@ -1,0 +1,1476 @@
+  [1m[35m (105.5ms)[0m  [1m[35mCREATE DATABASE "lab_03_martin_ks01_development" ENCODING = 'unicode' /*application='Lab03MartinKs01'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (146.1ms)[0m  [1m[35mCREATE DATABASE "lab_03_martin_ks01_development" ENCODING = 'unicode' /*application='Lab03MartinKs01'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (43.4ms)[0m  [1m[35mCREATE DATABASE "lab_03_martin_ks01_test" ENCODING = 'unicode' /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5736534558738216660) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-04-09 16:19:37.980569', '2026-04-09 16:19:37.980570') RETURNING "key" /*application='Lab03MartinKs01'*/[0m
+Migrating to CreateOwners (20260409161725)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (7.2ms)[0m  [1m[35mCREATE TABLE "owners" ("id" bigserial primary key, "first_name" character varying, "last_name" character varying, "email" character varying, "phone" character varying, "address" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260409161725') RETURNING "version" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+Migrating to CreatePets (20260409161829)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE TABLE "pets" ("id" bigserial primary key, "name" character varying, "species" character varying, "breed" character varying, "date_of_birth" date, "weight" decimal, "owner_id" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (2.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260409161829') RETURNING "version" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+Migrating to CreateVets (20260409161834)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE TABLE "vets" ("id" bigserial primary key, "first_name" character varying, "last_name" character varying, "email" character varying, "phone" character varying, "specialization" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260409161834') RETURNING "version" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+Migrating to CreateAppointments (20260409161845)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE TABLE "appointments" ("id" bigserial primary key, "pet_id" integer, "vet_id" integer, "date" timestamp(6), "reason" character varying, "status" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260409161845') RETURNING "version" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+Migrating to CreateTreatments (20260409161849)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE TABLE "treatments" ("id" bigserial primary key, "appointment_id" integer, "name" character varying, "medication" character varying, "dosage" character varying, "notes" text, "administered_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260409161849') RETURNING "version" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(5736534558738216660) /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Lab03MartinKs01'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Lab03MartinKs01'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Lab03MartinKs01'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Count (41.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "owners" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Load (0.5ms)[0m  [1m[34mSELECT "treatments".* FROM "treatments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Load (0.4ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Load (0.4ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.7ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Martin', 'Karl', 'martin@email.com', '934741283', 'Cristobal colon 123, Santiago', '2026-04-09 16:37:56.765189', '2026-04-09 16:37:56.765189') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.4ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Sofia', 'Torres', 'sofia@email.com', '986482163', 'av. la plaza 132, Valparaiso', '2026-04-09 16:37:56.767371', '2026-04-09 16:37:56.767371') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.4ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Diego', 'Morales', 'diego@email.com', '938902751', 'aysen 123, Concepcion', '2026-04-09 16:37:56.768496', '2026-04-09 16:37:56.768496') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Create (0.5ms)[0m  [1m[32mINSERT INTO "vets" ("first_name", "last_name", "email", "phone", "specialization", "created_at", "updated_at") VALUES ('Ana', 'Garcia', 'ana@vetclinic.com', '998143276', 'General Practice', '2026-04-09 16:37:56.771263', '2026-04-09 16:37:56.771263') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Create (0.4ms)[0m  [1m[32mINSERT INTO "vets" ("first_name", "last_name", "email", "phone", "specialization", "created_at", "updated_at") VALUES ('Carlos', 'Lopez', 'carlos@vetclinic.com', '908154761', 'Surgery', '2026-04-09 16:37:56.772683', '2026-04-09 16:37:56.772683') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Load (0.1ms)[0m  [1m[34mSELECT "treatments".* FROM "treatments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Load (0.1ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Destroy (0.8ms)[0m  [1m[31mDELETE FROM "vets" WHERE "vets"."id" = 1 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Destroy (0.4ms)[0m  [1m[31mDELETE FROM "vets" WHERE "vets"."id" = 2 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Destroy (0.4ms)[0m  [1m[31mDELETE FROM "owners" WHERE "owners"."id" = 1 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Destroy (0.4ms)[0m  [1m[31mDELETE FROM "owners" WHERE "owners"."id" = 2 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Destroy (0.4ms)[0m  [1m[31mDELETE FROM "owners" WHERE "owners"."id" = 3 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.6ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Martin', 'Karl', 'martin@email.com', '934741283', 'Cristobal colon 123, Santiago', '2026-04-09 16:39:00.904998', '2026-04-09 16:39:00.904998') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.4ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Sofia', 'Torres', 'sofia@email.com', '986482163', 'av. la plaza 132, Valparaiso', '2026-04-09 16:39:00.906439', '2026-04-09 16:39:00.906439') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.4ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Diego', 'Morales', 'diego@email.com', '938902751', 'aysen 123, Concepcion', '2026-04-09 16:39:00.907524', '2026-04-09 16:39:00.907524') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Create (0.4ms)[0m  [1m[32mINSERT INTO "vets" ("first_name", "last_name", "email", "phone", "specialization", "created_at", "updated_at") VALUES ('Ana', 'Garcia', 'ana@vetclinic.com', '998143276', 'General Practice', '2026-04-09 16:39:00.908636', '2026-04-09 16:39:00.908636') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Create (0.4ms)[0m  [1m[32mINSERT INTO "vets" ("first_name", "last_name", "email", "phone", "specialization", "created_at", "updated_at") VALUES ('Carlos', 'Lopez', 'carlos@vetclinic.com', '908154761', 'Surgery', '2026-04-09 16:39:00.909756', '2026-04-09 16:39:00.909756') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Load (0.3ms)[0m  [1m[34mSELECT "treatments".* FROM "treatments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Load (0.3ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Destroy (0.5ms)[0m  [1m[31mDELETE FROM "vets" WHERE "vets"."id" = 3 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Destroy (0.3ms)[0m  [1m[31mDELETE FROM "vets" WHERE "vets"."id" = 4 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Destroy (0.4ms)[0m  [1m[31mDELETE FROM "owners" WHERE "owners"."id" = 4 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Destroy (0.4ms)[0m  [1m[31mDELETE FROM "owners" WHERE "owners"."id" = 5 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Destroy (0.3ms)[0m  [1m[31mDELETE FROM "owners" WHERE "owners"."id" = 6 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.5ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Martin', 'Karl', 'martin@email.com', '934741283', 'Cristobal colon 123, Santiago', '2026-04-09 16:42:58.263979', '2026-04-09 16:42:58.263979') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.4ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Sofia', 'Torres', 'sofia@email.com', '986482163', 'av. la plaza 132, Valparaiso', '2026-04-09 16:42:58.265318', '2026-04-09 16:42:58.265318') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Create (0.4ms)[0m  [1m[32mINSERT INTO "owners" ("first_name", "last_name", "email", "phone", "address", "created_at", "updated_at") VALUES ('Diego', 'Morales', 'diego@email.com', '938902751', 'aysen 123, Concepcion', '2026-04-09 16:42:58.266368', '2026-04-09 16:42:58.266368') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Create (0.5ms)[0m  [1m[32mINSERT INTO "vets" ("first_name", "last_name", "email", "phone", "specialization", "created_at", "updated_at") VALUES ('Ana', 'Garcia', 'ana@vetclinic.com', '998143276', 'General Practice', '2026-04-09 16:42:58.267420', '2026-04-09 16:42:58.267420') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Create (0.4ms)[0m  [1m[32mINSERT INTO "vets" ("first_name", "last_name", "email", "phone", "specialization", "created_at", "updated_at") VALUES ('Carlos', 'Lopez', 'carlos@vetclinic.com', '908154761', 'Surgery', '2026-04-09 16:42:58.268555', '2026-04-09 16:42:58.268555') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Create (0.9ms)[0m  [1m[32mINSERT INTO "pets" ("name", "species", "breed", "date_of_birth", "weight", "owner_id", "created_at", "updated_at") VALUES ('Max', 'Dog', 'Labrador', '2019-03-15', 28.5, 7, '2026-04-09 16:42:58.277848', '2026-04-09 16:42:58.277848') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Create (0.4ms)[0m  [1m[32mINSERT INTO "pets" ("name", "species", "breed", "date_of_birth", "weight", "owner_id", "created_at", "updated_at") VALUES ('Luna', 'Cat', 'Siamese', '2021-07-20', 4.2, 7, '2026-04-09 16:42:58.280215', '2026-04-09 16:42:58.280215') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Create (0.4ms)[0m  [1m[32mINSERT INTO "pets" ("name", "species", "breed", "date_of_birth", "weight", "owner_id", "created_at", "updated_at") VALUES ('Coco', 'Rabbit', 'Holland Lop', '2022-01-10', 1.8, 8, '2026-04-09 16:42:58.281404', '2026-04-09 16:42:58.281404') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Create (0.4ms)[0m  [1m[32mINSERT INTO "pets" ("name", "species", "breed", "date_of_birth", "weight", "owner_id", "created_at", "updated_at") VALUES ('Lupe', 'Dog', 'Borde Collie', '2016-02-16', 25.0, 8, '2026-04-09 16:42:58.282532', '2026-04-09 16:42:58.282532') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Create (0.4ms)[0m  [1m[32mINSERT INTO "pets" ("name", "species", "breed", "date_of_birth", "weight", "owner_id", "created_at", "updated_at") VALUES ('Mia', 'Cat', 'Persian', '2021-11-30', 3.9, 9, '2026-04-09 16:42:58.283700', '2026-04-09 16:42:58.283700') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Create (0.8ms)[0m  [1m[32mINSERT INTO "appointments" ("pet_id", "vet_id", "date", "reason", "status", "created_at", "updated_at") VALUES (1, 5, '2026-04-12 16:42:58.284729', 'Annual checkup', 0, '2026-04-09 16:42:58.286731', '2026-04-09 16:42:58.286731') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Create (0.4ms)[0m  [1m[32mINSERT INTO "appointments" ("pet_id", "vet_id", "date", "reason", "status", "created_at", "updated_at") VALUES (2, 5, '2026-04-08 16:42:58.288145', 'Vaccination', 2, '2026-04-09 16:42:58.288209', '2026-04-09 16:42:58.288209') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Create (0.4ms)[0m  [1m[32mINSERT INTO "appointments" ("pet_id", "vet_id", "date", "reason", "status", "created_at", "updated_at") VALUES (3, 6, '2026-04-09 16:42:58.289176', 'Dental cleaning', 1, '2026-04-09 16:42:58.289238', '2026-04-09 16:42:58.289238') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Create (0.4ms)[0m  [1m[32mINSERT INTO "appointments" ("pet_id", "vet_id", "date", "reason", "status", "created_at", "updated_at") VALUES (4, 6, '2026-04-02 16:42:58.290194', 'Leg injury', 2, '2026-04-09 16:42:58.290251', '2026-04-09 16:42:58.290251') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Create (0.4ms)[0m  [1m[32mINSERT INTO "appointments" ("pet_id", "vet_id", "date", "reason", "status", "created_at", "updated_at") VALUES (5, 5, '2026-04-16 16:42:58.291223', 'Skin irritation', 3, '2026-04-09 16:42:58.291282', '2026-04-09 16:42:58.291282') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Create (0.6ms)[0m  [1m[32mINSERT INTO "treatments" ("appointment_id", "name", "medication", "dosage", "notes", "administered_at", "created_at", "updated_at") VALUES (2, 'Vaccination', 'Rabies vaccine', '1ml', 'Perfect execution.', '2026-04-08 16:42:58.292228', '2026-04-09 16:42:58.294287', '2026-04-09 16:42:58.294287') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Create (0.4ms)[0m  [1m[32mINSERT INTO "treatments" ("appointment_id", "name", "medication", "dosage", "notes", "administered_at", "created_at", "updated_at") VALUES (2, 'Deworming', 'Fenbendazole', '0.5ml', 'Routine deworming administered.', '2026-04-08 16:42:58.295660', '2026-04-09 16:42:58.295710', '2026-04-09 16:42:58.295710') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Create (0.4ms)[0m  [1m[32mINSERT INTO "treatments" ("appointment_id", "name", "medication", "dosage", "notes", "administered_at", "created_at", "updated_at") VALUES (3, 'Dental Cleaning', 'Anesthesia', '2ml', 'Teeth in good condition.', '2026-04-09 16:42:58.296682', '2026-04-09 16:42:58.296729', '2026-04-09 16:42:58.296729') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Create (0.4ms)[0m  [1m[32mINSERT INTO "treatments" ("appointment_id", "name", "medication", "dosage", "notes", "administered_at", "created_at", "updated_at") VALUES (4, 'Pain Relief', 'Meloxicam', '1.5ml', 'Administered for leg pain.', '2026-04-02 16:42:58.297704', '2026-04-09 16:42:58.297750', '2026-04-09 16:42:58.297750') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Create (0.4ms)[0m  [1m[32mINSERT INTO "treatments" ("appointment_id", "name", "medication", "dosage", "notes", "administered_at", "created_at", "updated_at") VALUES (4, 'Bandaging', 'None', 'N/A', 'Leg bandaged. Keep dry for 5 days.', '2026-04-02 16:42:58.298723', '2026-04-09 16:42:58.298769', '2026-04-09 16:42:58.298769') RETURNING "id" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "owners" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mVet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "vets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mAppointment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "appointments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mTreatment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "treatments" /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Load (41.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /* loading for pp */ LIMIT 11 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Load (1.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" ORDER BY "owners"."id" ASC LIMIT 1 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" ORDER BY "owners"."id" ASC LIMIT 1 /*application='Lab03MartinKs01'*/[0m
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /* loading for pp */ LIMIT 11 /*application='Lab03MartinKs01'*/[0m
+Started GET "/" for ::1 at 2026-04-16 17:44:55 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (23.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 40.3ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 43.9ms | GC: 0.0ms)
+Completed 200 OK in 70ms (Views: 14.2ms | ActiveRecord: 32.6ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-04-16 17:44:55 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 3.4ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.6ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 10.2ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/favicon.ico" for ::1 at 2026-04-16 17:44:55 -0400
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/owners" for ::1 at 2026-04-16 17:45:00 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 9.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.4ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 10.5ms | ActiveRecord: 1.7ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:00 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 4.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.4ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 5.1ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:45:01 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.7ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 19.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.5ms | GC: 0.0ms)
+Completed 200 OK in 25ms (Views: 20.4ms | ActiveRecord: 1.8ms (6 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:45:01 -0400
+Processing by PetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 14.9ms | GC: 7.7ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.7ms | GC: 7.7ms)
+Completed 200 OK in 17ms (Views: 15.4ms | ActiveRecord: 0.8ms (6 queries, 2 cached) | GC: 7.7ms)
+
+
+Started GET "/vets" for ::1 at 2026-04-16 17:45:03 -0400
+Processing by VetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering vets/index.html.erb within layouts/application
+  [1m[36mVet Load (1.6ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*action='index',application='Lab03MartinKs01',controller='vets'*/[0m
+  ↳ app/views/vets/index.html.erb:13
+  Rendered vets/index.html.erb within layouts/application (Duration: 8.6ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.1ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 8.5ms | ActiveRecord: 2.8ms (1 query, 0 cached) | GC: 2.6ms)
+
+
+Started GET "/vets" for ::1 at 2026-04-16 17:45:03 -0400
+Processing by VetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering vets/index.html.erb within layouts/application
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*action='index',application='Lab03MartinKs01',controller='vets'*/[0m
+  ↳ app/views/vets/index.html.erb:13
+  Rendered vets/index.html.erb within layouts/application (Duration: 1.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.6ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.8ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:45:04 -0400
+Processing by AppointmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (1.8ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.5ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 33.6ms | GC: 2.8ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 35.0ms | GC: 2.8ms)
+Completed 200 OK in 42ms (Views: 29.8ms | ActiveRecord: 6.6ms (11 queries, 3 cached) | GC: 2.8ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:45:04 -0400
+Processing by AppointmentsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 14.2ms | GC: 0.4ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.7ms | GC: 0.4ms)
+Completed 200 OK in 16ms (Views: 13.3ms | ActiveRecord: 1.8ms (11 queries, 3 cached) | GC: 0.4ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:05 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 9.6ms | GC: 2.1ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.2ms | GC: 2.1ms)
+Completed 200 OK in 14ms (Views: 10.7ms | ActiveRecord: 1.2ms (4 queries, 0 cached) | GC: 2.9ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:05 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 5.3ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.2ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.9ms | ActiveRecord: 0.8ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-04-16 17:45:06 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 8.1ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.6ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 8.9ms | ActiveRecord: 1.2ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-04-16 17:45:06 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 5.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.8ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.3ms | ActiveRecord: 0.8ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:10 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 8.3ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 9.5ms | ActiveRecord: 1.3ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:10 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 4.4ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.1ms | ActiveRecord: 0.8ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:45:11 -0400
+Processing by OwnersController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 6.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 7.6ms | ActiveRecord: 1.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:45:11 -0400
+Processing by OwnersController#show as */*
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.2ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 3.2ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets/1" for ::1 at 2026-04-16 17:45:13 -0400
+Processing by PetsController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mPet Load (0.7ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/controllers/pets_controller.rb:7:in 'PetsController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering pets/show.html.erb within layouts/application
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:15
+  [1m[36mAppointment Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "appointments" WHERE "appointments"."pet_id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:20
+  [1m[36mAppointment Load (0.4ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" WHERE "appointments"."pet_id" = 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:30
+  Rendered pets/show.html.erb within layouts/application (Duration: 9.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.5ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 10.4ms | ActiveRecord: 1.6ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets/1" for ::1 at 2026-04-16 17:45:13 -0400
+Processing by PetsController#show as */*
+  Parameters: {"id" => "1"}
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/controllers/pets_controller.rb:7:in 'PetsController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering pets/show.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:15
+  [1m[36mAppointment Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "appointments" WHERE "appointments"."pet_id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:20
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" WHERE "appointments"."pet_id" = 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:30
+  Rendered pets/show.html.erb within layouts/application (Duration: 4.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.5ms | ActiveRecord: 0.8ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:45:16 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 10.1ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.9ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 11.2ms | ActiveRecord: 1.3ms (6 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:45:16 -0400
+Processing by PetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 6.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.4ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 6.9ms | ActiveRecord: 0.8ms (6 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:45:17 -0400
+Processing by AppointmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.5ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 19.7ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 21.0ms | GC: 0.0ms)
+Completed 200 OK in 23ms (Views: 19.2ms | ActiveRecord: 2.5ms (11 queries, 3 cached) | GC: 0.0ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:45:17 -0400
+Processing by AppointmentsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 11.4ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.1ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 11.1ms | ActiveRecord: 1.3ms (11 queries, 3 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:21 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.6ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 7.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.1ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 8.6ms | ActiveRecord: 1.4ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:45:21 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 4.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.0ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 4.7ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:45:28 -0400
+Processing by OwnersController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 4.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 6.0ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:45:28 -0400
+Processing by OwnersController#show as */*
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 2.4ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.3ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.3ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets/1" for ::1 at 2026-04-16 17:45:31 -0400
+Processing by PetsController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mPet Load (0.6ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/controllers/pets_controller.rb:7:in 'PetsController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering pets/show.html.erb within layouts/application
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:15
+  [1m[36mAppointment Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "appointments" WHERE "appointments"."pet_id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:20
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" WHERE "appointments"."pet_id" = 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:30
+  Rendered pets/show.html.erb within layouts/application (Duration: 7.6ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 9.2ms | ActiveRecord: 1.5ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets/1" for ::1 at 2026-04-16 17:45:31 -0400
+Processing by PetsController#show as */*
+  Parameters: {"id" => "1"}
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/controllers/pets_controller.rb:7:in 'PetsController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering pets/show.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:15
+  [1m[36mAppointment Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "appointments" WHERE "appointments"."pet_id" = 1 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:20
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" WHERE "appointments"."pet_id" = 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:30
+  Rendered pets/show.html.erb within layouts/application (Duration: 6.8ms | GC: 2.6ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.9ms | GC: 3.7ms)
+Completed 200 OK in 12ms (Views: 8.6ms | ActiveRecord: 0.8ms (4 queries, 0 cached) | GC: 4.7ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:45:34 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 25.7ms | GC: 13.6ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 30.3ms | GC: 16.4ms)
+Completed 200 OK in 33ms (Views: 29.5ms | ActiveRecord: 1.6ms (6 queries, 2 cached) | GC: 17.5ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:45:34 -0400
+Processing by PetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.1ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 22.2ms | GC: 13.3ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 22.7ms | GC: 13.3ms)
+Completed 200 OK in 25ms (Views: 22.3ms | ActiveRecord: 0.8ms (6 queries, 2 cached) | GC: 14.5ms)
+
+
+Started GET "/pets/4" for ::1 at 2026-04-16 17:45:36 -0400
+Processing by PetsController#show as HTML
+  Parameters: {"id" => "4"}
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/controllers/pets_controller.rb:7:in 'PetsController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering pets/show.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:15
+  [1m[36mAppointment Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "appointments" WHERE "appointments"."pet_id" = 4 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:20
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" WHERE "appointments"."pet_id" = 4 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:30
+  Rendered pets/show.html.erb within layouts/application (Duration: 6.4ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.8ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 7.6ms | ActiveRecord: 1.3ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets/4" for ::1 at 2026-04-16 17:45:36 -0400
+Processing by PetsController#show as */*
+  Parameters: {"id" => "4"}
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/controllers/pets_controller.rb:7:in 'PetsController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering pets/show.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:15
+  [1m[36mAppointment Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "appointments" WHERE "appointments"."pet_id" = 4 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:20
+  [1m[36mAppointment Load (0.1ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" WHERE "appointments"."pet_id" = 4 /*action='show',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/show.html.erb:30
+  Rendered pets/show.html.erb within layouts/application (Duration: 2.8ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.5ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 3.4ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:46:39 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.6ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 12.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.3ms | GC: 1.5ms)
+Completed 200 OK in 17ms (Views: 14.1ms | ActiveRecord: 1.8ms (6 queries, 2 cached) | GC: 1.5ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:47:10 -0400
+Processing by PetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 7.7ms | GC: 0.7ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | GC: 0.7ms)
+Completed 200 OK in 9ms (Views: 8.1ms | ActiveRecord: 0.8ms (6 queries, 2 cached) | GC: 0.7ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:48:03 -0400
+Processing by PetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 14.3ms | GC: 1.7ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.1ms | GC: 1.7ms)
+Completed 200 OK in 18ms (Views: 15.2ms | ActiveRecord: 1.7ms (6 queries, 2 cached) | GC: 1.7ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:48:15 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.1ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 12.5ms | GC: 0.4ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.4ms | GC: 0.4ms)
+Completed 200 OK in 17ms (Views: 10.1ms | ActiveRecord: 4.3ms (6 queries, 2 cached) | GC: 0.4ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:18 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 12.0ms | GC: 0.3ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.4ms | GC: 0.4ms)
+Completed 200 OK in 17ms (Views: 9.5ms | ActiveRecord: 5.1ms (4 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:18 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 3.3ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.0ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.8ms | ActiveRecord: 0.5ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:48:20 -0400
+Processing by PetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.5ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.6ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 13.9ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.5ms | GC: 0.0ms)
+Completed 200 OK in 18ms (Views: 14.9ms | ActiveRecord: 1.6ms (6 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/pets" for ::1 at 2026-04-16 17:48:20 -0400
+Processing by PetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pets/index.html.erb within layouts/application
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:15
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.1ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mCACHE Owner Load (0.0ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 8 LIMIT 1[0m
+  ↳ app/views/pets/index.html.erb:20
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 9 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='pets'*/[0m
+  ↳ app/views/pets/index.html.erb:20
+  Rendered pets/index.html.erb within layouts/application (Duration: 5.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.8ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.5ms | ActiveRecord: 0.7ms (6 queries, 2 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:48:22 -0400
+Processing by OwnersController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 6.1ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 7.9ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:48:22 -0400
+Processing by OwnersController#show as */*
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 2.1ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.8ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 2.9ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:26 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 7.9ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 8.6ms | ActiveRecord: 1.4ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:26 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 6.1ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.0ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 5.3ms | ActiveRecord: 2.0ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:48:27 -0400
+Processing by AppointmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.4ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 24.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 26.3ms | GC: 0.0ms)
+Completed 200 OK in 32ms (Views: 23.7ms | ActiveRecord: 3.9ms (11 queries, 3 cached) | GC: 0.0ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:48:27 -0400
+Processing by AppointmentsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.2ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 17.8ms | GC: 5.7ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 18.8ms | GC: 6.1ms)
+Completed 200 OK in 20ms (Views: 17.9ms | ActiveRecord: 1.3ms (11 queries, 3 cached) | GC: 6.1ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:48:46 -0400
+Processing by AppointmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.5ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 22.2ms | GC: 1.9ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 23.7ms | GC: 1.9ms)
+Completed 200 OK in 26ms (Views: 22.0ms | ActiveRecord: 2.5ms (11 queries, 3 cached) | GC: 1.9ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:47 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 7.1ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 8.0ms | ActiveRecord: 1.2ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:47 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.4ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 4.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.7ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | GC: 0.6ms)
+Completed 200 OK in 6ms (Views: 4.9ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/owners" for ::1 at 2026-04-16 17:48:49 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.5ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 8.5ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.1ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 9.4ms | ActiveRecord: 1.4ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-04-16 17:49:35 -0400
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.6ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 9.4ms | GC: 1.3ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.1ms | GC: 1.3ms)
+Completed 200 OK in 13ms (Views: 10.1ms | ActiveRecord: 1.6ms (4 queries, 0 cached) | GC: 1.3ms)
+
+
+Started GET "/" for ::1 at 2026-04-16 17:49:35 -0400
+Processing by OwnersController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 5.8ms | GC: 0.9ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.0ms | GC: 0.9ms)
+Completed 200 OK in 8ms (Views: 6.8ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:49:39 -0400
+Processing by OwnersController#show as HTML
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.6ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 5.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.9ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 6.7ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/owners/7" for ::1 at 2026-04-16 17:49:39 -0400
+Processing by OwnersController#show as */*
+  Parameters: {"id" => "7"}
+  [1m[36mOwner Load (0.2ms)[0m  [1m[34mSELECT "owners".* FROM "owners" WHERE "owners"."id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/controllers/owners_controller.rb:7:in 'OwnersController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering owners/show.html.erb within layouts/application
+  [1m[36mPet Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "pets" WHERE "pets"."owner_id" = 7 LIMIT 1 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:18
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."owner_id" = 7 /*action='show',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/show.html.erb:28
+  Rendered owners/show.html.erb within layouts/application (Duration: 2.2ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.8ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 2.8ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/vets" for ::1 at 2026-04-16 17:49:40 -0400
+Processing by VetsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering vets/index.html.erb within layouts/application
+  [1m[36mVet Load (0.4ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*action='index',application='Lab03MartinKs01',controller='vets'*/[0m
+  ↳ app/views/vets/index.html.erb:13
+  Rendered vets/index.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.9ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.9ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/vets" for ::1 at 2026-04-16 17:49:40 -0400
+Processing by VetsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering vets/index.html.erb within layouts/application
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" /*action='index',application='Lab03MartinKs01',controller='vets'*/[0m
+  ↳ app/views/vets/index.html.erb:13
+  Rendered vets/index.html.erb within layouts/application (Duration: 1.0ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.7ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.9ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:49:41 -0400
+Processing by AppointmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.5ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 22.1ms | GC: 0.6ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 23.8ms | GC: 0.6ms)
+Completed 200 OK in 25ms (Views: 21.7ms | ActiveRecord: 2.7ms (11 queries, 3 cached) | GC: 0.6ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:49:41 -0400
+Processing by AppointmentsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.3ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.1ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.1ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 13.1ms | GC: 0.2ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.1ms | GC: 0.2ms)
+Completed 200 OK in 15ms (Views: 13.2ms | ActiveRecord: 1.4ms (11 queries, 3 cached) | GC: 0.2ms)
+
+
+Started GET "/appointments" for ::1 at 2026-04-16 17:51:40 -0400
+Processing by AppointmentsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering appointments/index.html.erb within layouts/application
+  [1m[36mAppointment Load (0.5ms)[0m  [1m[34mSELECT "appointments".* FROM "appointments" /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:15
+  [1m[36mPet Load (0.4ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 1 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.3ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 2 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.3ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 3 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mVet Load (0.2ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 4 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 6 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  [1m[36mPet Load (0.2ms)[0m  [1m[34mSELECT "pets".* FROM "pets" WHERE "pets"."id" = 5 LIMIT 1 /*action='index',application='Lab03MartinKs01',controller='appointments'*/[0m
+  ↳ app/views/appointments/index.html.erb:18
+  [1m[36mCACHE Vet Load (0.0ms)[0m  [1m[34mSELECT "vets".* FROM "vets" WHERE "vets"."id" = 5 LIMIT 1[0m
+  ↳ app/views/appointments/index.html.erb:19
+  Rendered appointments/index.html.erb within layouts/application (Duration: 20.3ms | GC: 1.6ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 21.8ms | GC: 1.6ms)
+Completed 200 OK in 23ms (Views: 20.3ms | ActiveRecord: 2.2ms (11 queries, 3 cached) | GC: 1.6ms)
+
+
+Started GET "/" for ::1 at 2026-04-22 23:34:49 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Lab03MartinKs01'*/[0m
+Processing by OwnersController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering owners/index.html.erb within layouts/application
+  [1m[36mOwner Load (16.3ms)[0m  [1m[34mSELECT "owners".* FROM "owners" /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:14
+  [1m[36mPet Count (1.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 7 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 8 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  [1m[36mPet Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "pets" WHERE "pets"."owner_id" = 9 /*action='index',application='Lab03MartinKs01',controller='owners'*/[0m
+  ↳ app/views/owners/index.html.erb:19
+  Rendered owners/index.html.erb within layouts/application (Duration: 31.6ms | GC: 0.0ms)
+  Rendered layouts/_navbar.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 36.6ms | GC: 0.0ms)
+Completed 200 OK in 51ms (Views: 13.2ms | ActiveRecord: 24.8ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
